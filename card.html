@@ -1,0 +1,185 @@
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    .lh-provider-wrapper {
+        font-family: 'Montserrat', sans-serif;
+        padding: 60px 20px;
+        background-color: #ffffff;
+    }
+
+    .lh-provider-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .lh-p-card {
+        background: #ffffff;
+        border: 1px solid #eef2f6;
+        border-radius: 4px; /* Professional sharp edges or slight round */
+        padding: 40px 30px;
+        position: relative;
+        transition: all 0.4s ease-in-out;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* Top Accent Line */
+    .lh-p-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        transition: height 0.3s ease;
+    }
+
+    .p-teal::before { background-color: #007174; }
+    .p-blue::before { background-color: #0093D0; }
+
+    /* Hover State */
+    .lh-p-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        border-color: transparent;
+    }
+
+    .lh-p-card:hover::before {
+        height: 6px;
+    }
+
+    /* Icon Styling */
+    .lh-p-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 25px;
+        font-size: 28px;
+        transition: all 0.4s ease;
+    }
+
+    .p-teal .lh-p-icon { background: rgba(0, 113, 116, 0.08); color: #007174; }
+    .p-blue .lh-p-icon { background: rgba(0, 147, 208, 0.08); color: #0093D0; }
+
+    .lh-p-card:hover .lh-p-icon {
+        transform: scale(1.1);
+        color: #fff;
+    }
+    
+    .p-teal:hover .lh-p-icon { background: #007174; }
+    .p-blue:hover .lh-p-icon { background: #0093D0; }
+
+    /* Text Content */
+    .lh-p-card h3 {
+        font-size: 19px;
+        font-weight: 700;
+        margin: 0 0 20px 0;
+        color: #1a202c;
+        letter-spacing: -0.5px;
+        line-height: 1.3;
+    }
+
+    .lh-p-card ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lh-p-card li {
+        font-size: 14px;
+        color: #64748b;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: flex-start;
+        line-height: 1.5;
+        font-weight: 500;
+    }
+
+    .lh-p-card li::before {
+        content: "→";
+        margin-right: 10px;
+        font-weight: bold;
+        transition: transform 0.3s ease;
+    }
+
+    .p-teal li::before { color: #007174; }
+    .p-blue li::before { color: #0093D0; }
+
+    .lh-p-card:hover li::before {
+        transform: translateX(5px);
+    }
+
+    /* Background Watermark Text */
+    .lh-card-bg-text {
+        position: absolute;
+        bottom: -20px;
+        right: -10px;
+        font-size: 80px;
+        font-weight: 800;
+        opacity: 0.03;
+        pointer-events: none;
+        text-transform: uppercase;
+    }
+
+    @media (max-width: 768px) {
+        .lh-provider-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="lh-provider-wrapper">
+    <div class="lh-provider-grid">
+        
+        <div class="lh-p-card p-teal">
+            <div class="lh-p-icon">📄</div>
+            <h3>Enrollment<br>Verification</h3>
+            <ul>
+                <li>Completed intake confirmation</li>
+                <li>Required program enrollment</li>
+                <li>Court-aligned start dates</li>
+            </ul>
+            <div class="lh-card-bg-text">Docs</div>
+        </div>
+
+        <div class="lh-p-card p-blue">
+            <div class="lh-p-icon">📅</div>
+            <h3>Attendance<br>Tracking</h3>
+            <ul>
+                <li>Group therapy sessions</li>
+                <li>Education & DUI classes</li>
+                <li>Required evaluations</li>
+            </ul>
+            <div class="lh-card-bg-text">Time</div>
+        </div>
+
+        <div class="lh-p-card p-teal">
+            <div class="lh-p-icon">📝</div>
+            <h3>Progress<br>Updates</h3>
+            <ul>
+                <li>Participation level monitoring</li>
+                <li>Clinical engagement status</li>
+                <li>Behavioral progress reports</li>
+            </ul>
+            <div class="lh-card-bg-text">Logs</div>
+        </div>
+
+        <div class="lh-p-card p-blue">
+            <div class="lh-p-icon">🎓</div>
+            <h3>Completion<br>Certificates</h3>
+            <ul>
+                <li>Official program credentials</li>
+                <li>Verified hours & timestamps</li>
+                <li>Clinical signature & seal</li>
+            </ul>
+            <div class="lh-card-bg-text">Cert</div>
+        </div>
+
+    </div>
+</div>

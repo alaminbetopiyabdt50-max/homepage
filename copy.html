@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StoryBun - How It Works</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+
+      .container {
+        position: relative;
+        width: 100%;
+        max-width: 1100px;
+ 
+        border-radius: 24px;
+   
+        padding: 80px 60px;
+        overflow: visible;
+      }
+
+      .svg-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .content-wrapper {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 50px;
+        align-items: start;
+      }
+
+      .step-card {
+        position: relative;
+        background: white;
+        border-radius: 24px;
+        padding: 35px 28px;
+        box-shadow: 0 10px 40px rgba(61, 35, 28, 0.1);
+        border: 3px solid;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: fadeInUp 0.6s ease-out backwards;
+      }
+
+      .step-card:nth-child(1) {
+        border-color: #FCB3B1;
+        animation-delay: 0.1s;
+      }
+
+      .step-card:nth-child(2) {
+        border-color: #B2271B;
+        animation-delay: 0.3s;
+        margin-top: -30px;
+      }
+
+      .step-card:nth-child(3) {
+        border-color: #3D231C;
+        animation-delay: 0.5s;
+      }
+
+      .step-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(61, 35, 28, 0.2);
+      }
+
+      .icon-wrapper {
+        position: absolute;
+        top: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .step-card:nth-child(1) .icon-wrapper {
+        background: linear-gradient(135deg, #b80e09, #c40906);
+        animation-delay: 0s;
+      }
+
+      .step-card:nth-child(2) .icon-wrapper {
+        background: linear-gradient(135deg, #B2271B, #9a1f14);
+        animation-delay: 1s;
+      }
+
+      .step-card:nth-child(3) .icon-wrapper {
+        background: linear-gradient(135deg, #3D231C, #2a1612);
+        animation-delay: 2s;
+      }
+
+      .icon-wrapper svg {
+        width: 36px;
+        height: 36px;
+        fill: white;
+        stroke: white;
+      }
+
+      .card-content {
+        margin-top: 30px;
+        text-align: center;
+      }
+
+      .card-content h1 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #3D231C;
+        margin-bottom: 14px;
+        line-height: 1.3;
+      }
+
+      .card-content p {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #666;
+        font-weight: 400;
+      }
+
+      .step-number {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: white;
+        opacity: 0.9;
+      }
+
+      .step-card:nth-child(1) .step-number {
+        background: #b1130e;
+      }
+
+      .step-card:nth-child(2) .step-number {
+        background: #B2271B;
+      }
+
+      .step-card:nth-child(3) .step-number {
+        background: #3D231C;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0%, 100% {
+          transform: translateX(-50%) translateY(0px);
+        }
+        50% {
+          transform: translateX(-50%) translateY(-10px);
+        }
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 968px) {
+        .container {
+          padding: 60px 30px;
+        }
+
+        .content-wrapper {
+          grid-template-columns: 1fr;
+          gap: 80px;
+        }
+
+        .step-card:nth-child(2) {
+          margin-top: 0;
+        }
+
+        .svg-container {
+          display: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        body {
+          padding: 20px 15px;
+        }
+
+        .container {
+          padding: 50px 20px;
+          border-radius: 20px;
+        }
+
+        .step-card {
+          padding: 30px 22px;
+        }
+
+        .card-content h1 {
+          font-size: 18px;
+        }
+
+        .card-content p {
+          font-size: 13px;
+        }
+
+        .icon-wrapper {
+          width: 60px;
+          height: 60px;
+        }
+
+        .icon-wrapper svg {
+          width: 30px;
+          height: 30px;
+        }
+      }
+
+      /* Connecting lines for desktop */
+      @media (min-width: 969px) {
+        .svg-container {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- SVG for flowing lines (desktop only) -->
+      <svg
+        class="svg-container"
+        viewBox="0 0 1100 400"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <!-- Line from card 1 to card 2 -->
+        <path
+          d="M 220 200 Q 400 100, 550 150"
+          fill="none"
+          stroke="#FCB3B1"
+          stroke-width="3"
+          stroke-linecap="round"
+          opacity="0.6"
+        >
+          <animate
+            attributeName="stroke-dasharray"
+            from="0,1000"
+            to="1000,0"
+            dur="2s"
+            fill="freeze"
+          />
+        </path>
+
+        <!-- Line from card 2 to card 3 -->
+        <path
+          d="M 650 150 Q 800 100, 900 200"
+          fill="none"
+          stroke="#B2271B"
+          stroke-width="3"
+          stroke-linecap="round"
+          opacity="0.6"
+        >
+          <animate
+            attributeName="stroke-dasharray"
+            from="0,1000"
+            to="1000,0"
+            dur="2s"
+            begin="0.5s"
+            fill="freeze"
+          />
+        </path>
+      </svg>
+
+      <div class="content-wrapper">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+              />
+            </svg>
+          </div>
+          <div class="card-content">
+            <h1>Create a story idea</h1>
+            <p>
+              Enter any idea you like, simple or imaginative or let StoryBun
+              generate one for you.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 10V3L4 14h7v7l9-11h-7z"
+              />
+            </svg>
+          </div>
+          <div class="card-content">
+            <h1>Choose your HSK level</h1>
+            <p>Select the level that matches your current ability.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+              />
+            </svg>
+          </div>
+          <div class="card-content">
+            <h1>Read and practise</h1>
+            <p>
+              Read the story in Mandarin with characters and pinyin, and
+              practise regularly to build confidence and comprehension.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

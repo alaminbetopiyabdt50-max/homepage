@@ -1,0 +1,147 @@
+<style>
+    :root {
+        --lh-navy: #1a365d;
+        --lh-teal: #2c7a7b;
+        --lh-slate: #4a5568;
+        --lh-bg-soft: #f1f5f9;
+        --lh-white: #ffffff;
+    }
+
+    .collaboration-section {
+        font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+        color: var(--lh-slate);
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        background-color: var(--lh-white);
+    }
+
+    .collab-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .collab-header h2 {
+        color: var(--lh-navy);
+        font-size: 28px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .collab-header p {
+        font-size: 17px;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.6;
+        color: var(--lh-slate);
+    }
+
+    .collab-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+    }
+
+    .collab-card {
+        background: var(--lh-bg-soft);
+        border-radius: 12px;
+        padding: 25px;
+        border-top: 4px solid var(--lh-teal);
+        transition: transform 0.2s ease;
+    }
+
+    .collab-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .collab-card h3 {
+        color: var(--lh-navy);
+        font-size: 20px;
+        margin-top: 0;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .collab-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .collab-list li {
+        position: relative;
+        padding-left: 25px;
+        margin-bottom: 10px;
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    .collab-list li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--lh-teal);
+        font-weight: bold;
+    }
+
+    .court-doc-footer {
+        margin-top: 30px;
+        padding: 20px;
+        background: var(--lh-navy);
+        color: white;
+        border-radius: 8px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .court-doc-footer strong {
+        color: #63b3ed;
+    }
+
+    @media (max-width: 600px) {
+        .collab-header h2 { font-size: 22px; }
+        .collab-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+<section class="collaboration-section">
+    <div class="collab-header">
+        <h2>🤝 How We Collaborate</h2>
+        <p>Legal supervision requires accountability and timely updates. We provide the structured documentation needed for total compliance.</p>
+    </div>
+
+    <div class="collab-grid">
+        <div class="collab-card">
+            <h3>👥 For Probation Officers</h3>
+            <p style="font-size: 14px; margin-bottom: 15px;">Direct coordination to verify supervision requirements:</p>
+            <ul class="collab-list">
+                <li><strong>Enrollment Status:</strong> Real-time intake confirmation.</li>
+                <li><strong>Attendance:</strong> Verifiable participation tracking.</li>
+                <li><strong>Progress:</strong> Qualitative program milestones.</li>
+                <li><strong>Completion:</strong> Final verification and hours.</li>
+            </ul>
+        </div>
+
+        <div class="collab-card">
+            <h3>⚖️ For Attorneys</h3>
+            <p style="font-size: 14px; margin-bottom: 15px;">Referral coordination with clear timelines for:</p>
+            <ul class="collab-list">
+                <li><strong>Mandated Evals:</strong> DUI and Clinical screenings.</li>
+                <li><strong>DV Programs:</strong> Domestic Violence offender classes.</li>
+                <li><strong>S.U.D. Assessments:</strong> Substance use documentation.</li>
+                <li><strong>Legal Support:</strong> Clear program descriptions for court.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="court-doc-footer">
+        <span>📜 <strong>Court-Approved Documentation:</strong> We ensure all reports and certificates are prepared in formats that <strong>courts recognize and accept</strong>.</span>
+    </div>
+</section>
